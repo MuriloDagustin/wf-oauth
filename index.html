@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WindFree Control — Autenticação</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+        background: #0b1622;
+        color: #eaf2ff;
+        text-align: center;
+        padding-top: 64px;
+        margin: 0;
+      }
+      .muted { color: #7d93ad; }
+      code {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 8px 12px;
+        background: #14263a;
+        border-radius: 8px;
+        word-break: break-all;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>❄ WindFree Control</h2>
+    <p id="msg">Redirecionando de volta para o app…</p>
+    <p class="muted">
+      Se nada acontecer, o app talvez não esteja aberto. Abra o WindFree Control
+      e tente entrar novamente.
+    </p>
+
+    <!--
+      Página estática de redirect OAuth.
+      Registre esta URL (ex.: https://SEU-USER.github.io/wf-oauth/) como o
+      Redirect URI do seu SmartApp e cole a mesma URL no campo do app.
+      Ela apenas rebate os parâmetros (code/state/error) para o servidor
+      loopback local do app. Nenhum segredo passa por aqui.
+    -->
+    <script>
+      (function () {
+        // porta/rota do servidor loopback do WindFree Control (ver oauth.js)
+        var LOOPBACK = 'http://localhost:8987/callback';
+        var qs = window.location.search || '';
+        if (qs) {
+          window.location.replace(LOOPBACK + qs);
+        } else {
+          document.getElementById('msg').textContent =
+            'Nenhum parâmetro de autenticação recebido.';
+        }
+      })();
+    </script>
+  </body>
+</html>
